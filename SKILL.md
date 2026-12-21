@@ -95,7 +95,7 @@ Use scripts/indicators.py if Python is available; otherwise calculate transparen
 - Wilder ATR(14): true range = max(high-low, abs(high-previous close), abs(low-previous close)); seed with mean of first 14 true ranges; subsequent ATR = (previous ATR*13 + current TR)/14.
 - Bullish EMA stack: EMA9 > EMA21 > EMA50. Bearish: EMA9 < EMA21 < EMA50. Otherwise mixed.
 - RSI above/below 50 is momentum context, not a standalone trigger. 70/30 are stretched references, not automatic reversal triggers.
-- ATR measures volatility, not direction. Compare ATR with its own preceding sample and state lookback and percentile method. Do not claim bottom 1% without an actual percentile calculation over a sufficient sample.
+- ATR measures volatility, not direction. Compare the latest ATR against prior valid ATR observations only (exclude the current observation from its own reference distribution) and state lookback and percentile method. Do not claim bottom 1% without an actual percentile calculation over a sufficient sample.
 - Use completed bars only; state seed, warm-up and rounding rules.
 
 ## Market structure
