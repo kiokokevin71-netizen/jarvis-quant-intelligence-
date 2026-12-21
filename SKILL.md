@@ -61,16 +61,30 @@ Freshness labels:
 - STALE: older than two expected intervals during an open session.
 Do not issue a trade-ready conditional setup from STALE or UNKNOWN data. CLOSED/LAST AVAILABLE supports context only, not a claim of executable current entry.
 
-## Twelve Data candle cleaning
-The Twelve Data test environment returned timezone-naive Sydney-local timestamps, incomplete newest candles, and flat weekend/closed-session filler bars. Treat these as observed test-environment behavior, not a permanent provider guarantee.
-- Inspect the actual response format and account/tool timezone setting on every integration setup.
-- For timezone-naive timestamps, use the explicitly confirmed provider timezone (the test returned Australia/Sydney). Never apply a fixed +8-hour conversion; Sydney daylight-saving offsets change.
-- Treat time-series timestamps as candle opening times only if confirmed by the tool documentation/response convention. Exclude a candle until its open timestamp plus the requested interval is at or before current UTC time.
-- Use `scripts/clean_candles.py` to normalize timestamps and validate OHLC. Its optional `ny_gold` session profile is only an approximate session filter and must not be enabled until checked against the provider's own market calendar. Default is `none`.
-- Never delete a candle merely because it has zero range or repeats a prior close; a genuinely quiet market can produce such bars. Flag suspicious flat-bar runs and compare them with the provider session calendar. If the calendar cannot explain them, mark data quality uncertain and do not issue a trade-ready setup.
-- Keep the raw provider response for audit. Record counts removed as duplicate, forming, or outside an explicitly selected session.
-- Because the provider does not return bid/ask or volume in this test, do not calculate spread, liquidity, volume confirmation, or spread-adjusted entry/stop geometry. State this limitation in every report.
-- Broker-specific price differences mean a signal level from this feed must be rechecked against the customer's broker quote before any independent execution.
+## Twelve Data integration contract (validated in Agensi)
+The user's Agensi-connected Claude test confirmed:
+- `twelvedata.symbol.search`: required `symbol` text.
+- `twelvedata.time-series`: required `symbol`, `interval`; optional `outputsize` (max 5000), `start_date`, `end_date`.
+- `twelvedata.quote`: required `symbol`; optional `interval` (default 1day).
+- Tool arguments are supplied under `request.queryParams`.
+- Confirmed instrument: Gold Spot / US Dollar, XAU/USD.
+- Confirmed intervals include 15min and 1h; request 1000 bars per timeframe where tool and response limits permit.
+- Returned time-series timestamps are timezone-naive strings in `YYYY-MM-DD HH:MM:SS` and represent candle OPEN times. OHLC values arrive as strings.
+- The test's default timezone was Australia/Sydney. Always request `timezone=UTC` if the actual Agensi tool accepts the extra parameter. The published Agensi schema did not list timezone even though the test call accepted it; if rejected, use the symbol's confirmed Australia/Sydney timezone and convert with IANA timezone rules, never a fixed offset.
+- The top candle is often still forming. Exclude a candle unless open timestamp + interval <= current UTC time.
+- 1000 M15 rows were successfully requested at $0 in the user's test. The tool response displayed 20 rows initially and remaining data was retrievable with Agensi `read_result`; follow the returned paging/job contract, do not assume all rows are in the first response.
+- Quote `last_quote_at` was unchanged across calls while the returned price changed. It is NOT a reliable tick timestamp. The quote's `timestamp` was the daily bar start. Never claim quote freshness from either field without independent validation.
+- The test response did not provide bid, ask, spread or volume. Do not calculate spread, liquidity or volume confirmation.
+
+## Candle cleaning and session handling
+- Keep and archive the raw provider response for audit.
+- Use `scripts/clean_candles.py` to parse timezone-naive timestamps only with an explicitly confirmed IANA timezone, validate finite positive OHLC, enforce high/low bounds, sort timestamps, detect duplicates and exclude unfinished bars.
+- Prefer UTC at retrieval. If UTC cannot be requested, use `Australia/Sydney` only while that is the confirmed symbol timezone; IANA conversion handles daylight saving.
+- Do NOT apply a generic Friday/Sunday schedule, hardcoded holiday calendar, or pattern-based flat-candle deletion automatically. The test found weekend timestamps with both moving and quiet candles, and the provider's holiday/session calendar was not independently established.
+- Do NOT classify a candle as filler solely because its range is small or its OHLC resembles a prior candle. Flat or low-range candles may be genuine.
+- If bars appear during a provider-confirmed closed session, flag them for investigation. Only exclude them when a documented provider session calendar or independently validated market calendar confirms the interval was closed.
+- Report input count, duplicate count, forming-bar count, any explicitly calendar-excluded count and final valid count.
+- Because the feed test lacked bid/ask and volume and did not establish quote tick freshness, signals must be conditional research only. Any independent broker execution must revalidate the price and trade conditions on the customer's broker feed.
 
 ## Indicator definitions
 - EMA(n): alpha = 2/(n+1), seeded with first close unless provider documents another convention. Calculate EMA 9, 21 and 50.
