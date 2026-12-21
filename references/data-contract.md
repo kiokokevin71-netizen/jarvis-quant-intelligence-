@@ -1,60 +1,22 @@
-# Data Contract and Agensi Tool Integration
+# Data Contract and Agensi Integration
 
 ## Instrument identity
-User-facing instrument: XAUUSD (Gold Spot / US Dollar).  
-Provider symbol: use the exact returned symbol, potentially XAU/USD.  
-Accept only an explicit Gold Spot / XAU vs USD mapping. Do not substitute futures, ETF, miners, or a synthetic instrument.
+User-facing instrument: XAUUSD (Gold Spot / US Dollar). Provider may format it as XAU/USD. Accept only an explicit Gold Spot / XAU versus USD mapping. Do not silently substitute gold futures, ETFs, miners, CFDs with a different venue, or synthetic indices.
 
-## Required candle fields
-- timestamp (timezone or UTC offset must be known or explicitly unavailable)
-- open
-- high
-- low
-- close
-
-Optional fields: volume, provider symbol, interval, source timestamp, retrieval timestamp.
-
-## Required quote fields when quote is available
-- quote price or bid/ask
-- timestamp
-- provider symbol
-- source/provider identity when returned
-
-Never invent missing bid/ask, volume, timezone, or timestamps.
+## Candle fields
+Required: timestamp, open, high, low, close. Optional: volume, provider symbol, interval, source/retrieval timestamp. Quote fields when available: price or bid/ask, timestamp, provider symbol and source.
 
 ## Tool discovery
-Inspect the current agent's Agensi tool list and schemas. Preferred capabilities:
-- instrument/symbol lookup;
-- OHLCV time-series;
-- latest quote/tick.
-
-Use exact runtime tool identifiers and exact parameter names. Public catalogue descriptions are not executable schemas. Do not put guessed IDs or guessed parameters into the skill.
+Use only the actual tools attached to the Agensi skill's tool card. Inspect live schemas before calls. Preferred capabilities: symbol search, OHLCV time series, latest quote/tick. Public catalogue labels are not executable tool IDs or schemas. Never guess tool IDs, parameters or output fields.
 
 ## Validation
-For each candle:
-- numeric finite O/H/L/C;
-- positive prices;
-- high >= open and close;
-- low <= open and close;
-- high >= low.
+Every OHLC value must be numeric and finite; prices positive; high >= max(open,close); low <= min(open,close); high >= low. Timestamps must parse, be ordered and unique. Confirm candle interval and sufficient history. Cross-check quote and candle symbol mapping and timestamps. Do not label data live if timestamps/source status do not support it.
 
-Across candles:
-- timestamp parseable, ascending and unique;
-- expected interval consistent, except documented market closure;
-- enough observations for the indicator requested.
-
-Cross-check:
-- quote and candle provider symbols match or have an explicitly documented mapping;
-- quote time and candle time are coherent;
-- newest completed candle is not stale during an open session.
+## Freshness
+During an open session, data older than two expected candle intervals is stale for setup assessment. Market closure/provider delay can explain a gap; label it accurately. If timezone or market-open status is unknown, disclose that freshness cannot be fully confirmed.
 
 ## Failure handling
-If symbol mapping is ambiguous, stop.
-If a timeframe is unsupported, state it and continue only with explicitly available timeframes.
-If candle validation fails, reject the affected series.
-If the source is delayed, label delayed.
-If timestamp/freshness cannot be determined, do not call the data live.
-If no suitable tools are exposed, ask for a user-provided CSV/table/screenshot and label the analysis user-supplied.
+Ambiguous symbol: stop. Unsupported timeframe: disclose and continue only on supported intervals. Invalid candles: reject that series. No compatible tools: request user-supplied CSV/OHLC/chart and label analysis user-supplied. Never fabricate or substitute.
 
-## Agensi cost and permissions
-Agensi tool usage is separate from the skill sale price. Show the current quoted tool cost before a paid call when the interface requires it. Do not hardcode costs. Use only the tools actually attached to the listing; the platform permits up to 10.
+## Cost
+Agensi tool use is charged separately from skill price. Disclose current quoted cost before paid calls where the host interface requires approval. Agensi supports up to 10 attached tools; this product needs at most three.
