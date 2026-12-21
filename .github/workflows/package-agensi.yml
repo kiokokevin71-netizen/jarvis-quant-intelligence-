@@ -1,0 +1,39 @@
+name: Build Agensi ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "SKILL.md"
+      - "README.md"
+      - "CHANGELOG.md"
+      - "scripts/**"
+      - "tests/**"
+      - "docs/**"
+      - "templates/**"
+      - ".github/workflows/package-agensi.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run indicator regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Build Agensi skill ZIP
+        run: python scripts/build_agensi_zip.py
+      - name: Upload Agensi ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-quant-intelligence-2.3.0
+          path: dist/jarvis-quant-intelligence-2.3.0.zip
+          if-no-files-found: error
+          retention-days: 30
