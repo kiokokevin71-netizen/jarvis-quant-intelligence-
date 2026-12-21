@@ -55,11 +55,12 @@ def normalize(payload,now=None):
         if d+timedelta(minutes=interval)>now: rejected["forming"]+=1; continue
         out.append({"timestamp":key,"open":o,"high":h,"low":l,"close":c})
     out.sort(key=lambda x:x["timestamp"])
-    if len(out)<60: raise ValueError("fewer than 60 completed valid candles remain")
-    return {"status":"ok","source_timezone":tz or "explicit offsets",
-      "timestamp_semantics":"candle_open","interval_minutes":interval,
-      "input_count":len(rows),"valid_completed_count":len(out),
-      "rejected":rejected,"session_filter_applied":False,"candles":out}
+    status="ok" if len(out)>=60 else "insufficient_data"
+    return {"status":status,"reason":None if status=="ok" else "fewer than 60 completed valid candles remain",
+      "source_timezone":tz or "explicit offsets","timestamp_semantics":"candle_open",
+      "interval_minutes":interval,"input_count":len(rows),
+      "valid_completed_count":len(out),"rejected":rejected,
+      "session_filter_applied":False,"candles":out}
 
 if __name__=="__main__":
     try: print(json.dumps(normalize(json.load(sys.stdin)),allow_nan=False))
