@@ -1,77 +1,95 @@
 #!/usr/bin/env python3
-"""Standalone EMA / Wilder RSI / Wilder ATR calculator. Standard library only.
-Reads {"candles":[{"timestamp":"ISO-8601","open":1,"high":2,"low":0.5,"close":1.5}]}
-from stdin and writes JSON to stdout. Does not retrieve market data.
+"""Deterministic EMA, Wilder RSI/ATR, confirmed pivots and ATR percentile.
+Standard library only. Input candles must already be chronological, completed,
+timezone-normalized and cleaned by clean_candles.py.
 """
 import json, math, sys
 
-def number(x):
-    try:
-        v = float(x)
-        return v if math.isfinite(v) else None
-    except (TypeError, ValueError):
-        return None
+def _num(x):
+    try: v=float(x)
+    except (TypeError,ValueError): raise ValueError("price is not numeric")
+    if not math.isfinite(v): raise ValueError("price is not finite")
+    return v
 
-def validate(rows):
-    if not isinstance(rows, list) or len(rows) < 2:
-        raise ValueError("at least two candles required")
-    out, previous = [], None
-    for i, row in enumerate(rows):
-        if not isinstance(row, dict):
-            raise ValueError("candle %d must be an object" % i)
-        stamp = row.get("timestamp")
-        if not isinstance(stamp, str) or not stamp.strip() or (previous and stamp <= previous):
-            raise ValueError("timestamps must be non-empty, unique and ascending ISO strings")
-        previous = stamp
-        v = {k: number(row.get(k)) for k in ("open","high","low","close")}
-        if any(x is None for x in v.values()) or min(v.values()) <= 0:
-            raise ValueError("candle %d has missing/non-finite/non-positive OHLC" % i)
-        if v["high"] < max(v["open"],v["close"]) or v["low"] > min(v["open"],v["close"]) or v["high"] < v["low"]:
-            raise ValueError("candle %d violates OHLC bounds" % i)
-        out.append(dict(timestamp=stamp, **v))
+def _validate(rows):
+    if not isinstance(rows,list) or not rows: raise ValueError("candles must be a non-empty list")
+    out=[]; previous=None
+    for i,r in enumerate(rows):
+        ts=r.get("timestamp")
+        if not isinstance(ts,str) or not ts: raise ValueError("missing timestamp at row %d"%i)
+        if previous is not None and ts<=previous: raise ValueError("timestamps must be strictly ascending and unique")
+        previous=ts
+        o,h,l,c=(_num(r[k]) for k in ("open","high","low","close"))
+        if min(o,h,l,c)<=0 or h<max(o,c) or l>min(o,c) or h<l: raise ValueError("invalid OHLC at row %d"%i)
+        out.append({"timestamp":ts,"open":o,"high":h,"low":l,"close":c})
     return out
 
-def ema(values, period):
-    if period < 1 or len(values) < period: return None
-    a, result = 2.0/(period+1.0), values[0]
-    for x in values[1:]: result = a*x + (1-a)*result
-    return result
+def ema(values,period):
+    if period<1: raise ValueError("period must be positive")
+    out=[None]*len(values)
+    if len(values)<period: return out
+    prev=sum(values[:period])/period; out[period-1]=prev; alpha=2.0/(period+1.0)
+    for i in range(period,len(values)):
+        prev=alpha*values[i]+(1-alpha)*prev; out[i]=prev
+    return out
 
-def rsi(closes, period=14):
-    if period < 1 or len(closes) <= period: return None
-    changes = [closes[i]-closes[i-1] for i in range(1,len(closes))]
-    gains, losses = [max(x,0) for x in changes], [max(-x,0) for x in changes]
-    ag, al = sum(gains[:period])/period, sum(losses[:period])/period
-    for g,l in zip(gains[period:],losses[period:]):
-        ag, al = (ag*(period-1)+g)/period, (al*(period-1)+l)/period
-    if al == 0: return 50.0 if ag == 0 else 100.0
-    return 100.0 - 100.0/(1.0+ag/al)
+def rsi_wilder(closes,period=14):
+    out=[None]*len(closes)
+    if period<1: raise ValueError("period must be positive")
+    if len(closes)<=period: return out
+    gains=[]; losses=[]
+    for i in range(1,period+1):
+        d=closes[i]-closes[i-1]; gains.append(max(d,0)); losses.append(max(-d,0))
+    ag=sum(gains)/period; al=sum(losses)/period
+    def val(g,l):
+        if l==0: return 50.0 if g==0 else 100.0
+        if g==0: return 0.0
+        return 100.0-100.0/(1.0+g/l)
+    out[period]=val(ag,al)
+    for i in range(period+1,len(closes)):
+        d=closes[i]-closes[i-1]
+        ag=(ag*(period-1)+max(d,0))/period; al=(al*(period-1)+max(-d,0))/period
+        out[i]=val(ag,al)
+    return out
 
-def atr(rows, period=14):
-    if period < 1 or len(rows) <= period: return None
-    tr=[]
-    for i in range(1,len(rows)):
-        c,p=rows[i],rows[i-1]["close"]
-        tr.append(max(c["high"]-c["low"],abs(c["high"]-p),abs(c["low"]-p)))
-    value=sum(tr[:period])/period
-    for x in tr[period:]: value=(value*(period-1)+x)/period
-    return value
+def atr_wilder(highs,lows,closes,period=14):
+    out=[None]*len(closes)
+    if period<1: raise ValueError("period must be positive")
+    if len(closes)<=period: return out
+    tr=[max(highs[i]-lows[i],abs(highs[i]-closes[i-1]),abs(lows[i]-closes[i-1])) for i in range(1,len(closes))]
+    prev=sum(tr[:period])/period; out[period]=prev
+    for i in range(period+1,len(closes)):
+        prev=(prev*(period-1)+tr[i-1])/period; out[i]=prev
+    return out
 
-def main():
-    try:
-        data=json.load(sys.stdin); rows=validate(data.get("candles"))
-        closes=[x["close"] for x in rows]
-        periods=data.get("periods",{})
-        ep=periods.get("ema",[9,21,50])
-        em={str(int(p)):ema(closes,int(p)) for p in ep}
-        result={"status":"ok","candle_count":len(rows),"latest_timestamp":rows[-1]["timestamp"],
-          "latest_close":closes[-1],"ema":em,"rsi":rsi(closes,int(periods.get("rsi",14))),
-          "atr":atr(rows,int(periods.get("atr",14)))}
-        if all(em.get(k) is not None for k in ("9","21","50")):
-            result["ema_alignment"]="bullish" if em["9"]>em["21"]>em["50"] else "bearish" if em["9"]<em["21"]<em["50"] else "mixed"
-        else: result["ema_alignment"]="insufficient_history"
-        print(json.dumps(result,allow_nan=False))
-    except Exception as e:
-        print(json.dumps({"status":"error","error":str(e)})); sys.exit(1)
+def confirmed_pivots(highs,lows,left=2,right=2):
+    ph=[]; pl=[]
+    for i in range(left,len(highs)-right):
+        ix=list(range(i-left,i))+list(range(i+1,i+right+1))
+        if all(highs[i]>highs[j] for j in ix): ph.append({"index":i,"value":highs[i]})
+        if all(lows[i]<lows[j] for j in ix): pl.append({"index":i,"value":lows[i]})
+    return {"highs":ph,"lows":pl}
 
-if __name__=="__main__": main()
+def percentile_rank(values):
+    v=[float(x) for x in values if x is not None and math.isfinite(float(x))]
+    return None if not v else 100.0*sum(x<=v[-1] for x in v)/len(v)
+
+def _last(values,rows):
+    for i in range(len(values)-1,-1,-1):
+        if values[i] is not None: return {"timestamp":rows[i]["timestamp"],"value":values[i]}
+    return None
+
+def calculate(candles):
+    rows=_validate(candles); c=[r["close"] for r in rows]; h=[r["high"] for r in rows]; l=[r["low"] for r in rows]
+    e9=ema(c,9); e21=ema(c,21); e50=ema(c,50); r14=rsi_wilder(c,14); a14=atr_wilder(h,l,c,14)
+    p=confirmed_pivots(h,l,2,2)
+    return {"count":len(rows),
+      "method":{"ema":"SMA(n) seed; alpha=2/(n+1)","rsi":"Wilder 14; SMA seed of first 14 close changes","atr":"Wilder 14; SMA seed of first 14 true ranges, gap-aware","pivots":"strict 2-left/2-right; confirmed after right bars close","atr_percentile":"empirical <= rank over available ATR observations"},
+      "latest":{"ema9":_last(e9,rows),"ema21":_last(e21,rows),"ema50":_last(e50,rows),"rsi14":_last(r14,rows),"atr14":_last(a14,rows)},
+      "atr_percentile":percentile_rank(a14),"pivot_highs":p["highs"],"pivot_lows":p["lows"],
+      "series":{"ema9":e9,"ema21":e21,"ema50":e50,"rsi14":r14,"atr14":a14}}
+
+if __name__=="__main__":
+    try: print(json.dumps(calculate(json.load(sys.stdin).get("candles")),allow_nan=False))
+    except Exception as exc:
+        print(json.dumps({"status":"error","error":str(exc)})); sys.exit(1)
