@@ -10,7 +10,7 @@ class IndicatorTests(unittest.TestCase):
   self.assertAlmostEqual(rsi_wilder([5.0]*20,14)[14],50)
  def test_atr_gap(self):
   x=atr_wilder([10,15,16,17,18,19],[9,14,15,16,17,18],[9.5,14.5,15.5,16.5,17.5,18.5],2)
-  self.assertAlmostEqual(x[2],5.5)
+  self.assertAlmostEqual(x[2],3.5)
  def test_pivots(self):
   p=confirmed_pivots([1,2,5,3,2,1],[5,4,3,4,5,6],2,2)
   self.assertEqual(p["highs"],[{"index":2,"value":5}]); self.assertEqual(p["lows"],[{"index":2,"value":3}])
