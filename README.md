@@ -1,28 +1,33 @@
-# Jarvis XAUUSD Quant Scanner
+# Jarvis Quant Intelligence
 
-Version 2.0.0 | Agensi marketplace skill | On-demand XAUUSD signal analysis
+**Version 2.3.0 | Agensi-native XAUUSD research and signal-qualification skill**
 
-Jarvis XAUUSD Quant Scanner performs an on-demand Gold Spot/USD scan using market-data tools attached to the Agensi listing. It resolves the instrument, retrieves H1/M15 candles and a quote, validates source and timestamps, calculates indicators, classifies structure and returns conditional long/short trade plans—or a disciplined no-trade result.
+Jarvis Quant Intelligence performs an on-demand analysis of **Gold Spot / US Dollar (XAU/USD)** using market-data tools attached to the Agensi skill. It verifies the instrument, retrieves H1 and M15 history, validates candles and timestamps, calculates EMA 9/21/50, Wilder RSI 14 and Wilder ATR 14, evaluates confirmed market structure and volatility, then returns a conditional long/short scenario or a disciplined NO TRADE decision.
 
 ## Buyer outcome
-- Data-backed XAUUSD scan when compatible Agensi tools are attached.
+- XAU/USD identity checks; no silent substitution with futures, ETFs, miners or unrelated CFDs.
 - H1 directional context and M15 setup analysis.
-- EMA 9/21/50, Wilder RSI 14 and ATR 14.
-- Confirmed swing structure, close-based breaks and volatility regime.
-- Conditional long/short scenarios with trigger, invalidation, targets and modelled R:R.
-- Explicit data freshness, source, timestamps and tool-cost disclosure.
+- Candle integrity, completion, timezone, freshness and data-coverage reporting.
+- EMA 9/21/50, Wilder RSI 14 and Wilder ATR 14 with documented seeding.
+- Confirmed 2-left/2-right swing pivots and close-based structure breaks.
+- Long and short scenarios assessed independently.
+- Explicit trigger, invalidation, structure targets, modelled R:R and cancellation conditions where evidence supports them.
+- NO TRADE states for closed markets, stale feeds, insufficient history, conflicting structure or unqualified setups.
+- Tool-cost transparency; no hidden calls or buyer API keys.
 
-## Tool configuration
-Attach actual Agensi tools for:
-1. Twelve Data symbol search.
-2. Twelve Data OHLCV time series.
-3. Twelve Data quote or current price.
+## Honest data coverage
+- **Basic calculation:** at least 60 completed valid candles per timeframe.
+- **Standard scan:** target at least 200 completed valid candles per timeframe.
+- **Extended validation:** at least 1,000 completed valid candles per timeframe after cleaning and documented session exclusions.
 
-These public tool labels are discovery guidance, not proof that XAUUSD is supported. Runtime schemas and actual responses govern. Verify Gold Spot/USD identity and M15/H1 interval support. Never silently substitute futures, ETFs, miners or unrelated CFDs.
+The latest creator validation attempt had only 190 M15 and 201 H1 candles because subsequent requests returned busy. This is not a completed 1,000-candle validation. The skill must report actual counts and never claim extended validation passed until both timeframes independently meet 1,000 clean completed bars.
+
+## Agensi tools
+Attach compatible Agensi tools for Twelve Data symbol search, OHLC time series and quote. Live tool names, schemas, prices and returned data govern. Creator tests resolved Gold Spot/USD and retrieved M15/H1 history. Tested quote output did not provide bid/ask or volume, and last_quote_at did not reliably advance with price. Do not claim spread, liquidity, volume or tick freshness from those fields.
 
 ## Boundaries
-This is not an MT4/MT5 connector or broker bridge. It does not place, modify, cancel or close orders, run continuously, send background push notifications, require external API keys, or depend on a private server. Agensi tool charges are separate from the skill price.
+Analysis only. No broker account connection, order execution, external API, private server, customer token, MT4/MT5 bridge, continuous polling, background alerts or profit guarantee. Independent execution requires fresh validation on the buyer's broker feed.
 
-## Package
-SKILL.md; scripts/indicators.py; references/; templates/; tests/; docs/AGENSI_LISTING.md.
-A live scan is only as good as the actual provider response. Verify symbol, timestamps, interval, candle count and quote freshness on every run. A valid NO TRADE is preferable to a fabricated signal.
+## Package contents
+SKILL.md; scripts/clean_candles.py; scripts/indicators.py; docs/; templates/; tests/.
+A valid NO TRADE is preferable to a fabricated signal.
