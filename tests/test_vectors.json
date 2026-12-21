@@ -1,0 +1,25 @@
+{
+  "description": "Synthetic monotonic OHLC test data; not real market data.",
+  "candles": [
+    {"timestamp":"2026-01-01T00:00:00Z","open":100,"high":102,"low":99,"close":101},
+    {"timestamp":"2026-01-01T00:01:00Z","open":101,"high":103,"low":100,"close":102},
+    {"timestamp":"2026-01-01T00:02:00Z","open":102,"high":104,"low":101,"close":103},
+    {"timestamp":"2026-01-01T00:03:00Z","open":103,"high":105,"low":102,"close":104},
+    {"timestamp":"2026-01-01T00:04:00Z","open":104,"high":106,"low":103,"close":105},
+    {"timestamp":"2026-01-01T00:05:00Z","open":105,"high":107,"low":104,"close":106},
+    {"timestamp":"2026-01-01T00:06:00Z","open":106,"high":108,"low":105,"close":107},
+    {"timestamp":"2026-01-01T00:07:00Z","open":107,"high":109,"low":106,"close":108},
+    {"timestamp":"2026-01-01T00:08:00Z","open":108,"high":110,"low":107,"close":109},
+    {"timestamp":"2026-01-01T00:09:00Z","open":109,"high":111,"low":108,"close":110},
+    {"timestamp":"2026-01-01T00:10:00Z","open":110,"high":112,"low":109,"close":111},
+    {"timestamp":"2026-01-01T00:11:00Z","open":111,"high":113,"low":110,"close":112},
+    {"timestamp":"2026-01-01T00:12:00Z","open":112,"high":114,"low":111,"close":113},
+    {"timestamp":"2026-01-01T00:13:00Z","open":113,"high":115,"low":112,"close":114},
+    {"timestamp":"2026-01-01T00:14:00Z","open":114,"high":116,"low":113,"close":115},
+    {"timestamp":"2026-01-01T00:15:00Z","open":115,"high":117,"low":114,"close":116},
+    {"timestamp":"2026-01-01T00:16:00Z","open":116,"high":118,"low":115,"close":117},
+    {"timestamp":"2026-01-01T00:17:00Z","open":117,"high":119,"low":116,"close":118},
+    {"timestamp":"2026-01-01T00:18:00Z","open":118,"high":120,"low":117,"close":119},
+    {"timestamp":"2026-01-01T00:19:00Z","open":119,"high":121,"low":118,"close":120}
+  ]
+}
