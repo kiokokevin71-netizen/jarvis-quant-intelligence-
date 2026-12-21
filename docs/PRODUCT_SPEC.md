@@ -1,26 +1,27 @@
-# Product specification — Jarvis Quant Intelligence v1.0.0
+# Jarvis XAUUSD Quant Scanner v2.0.0
 
-## Product boundary
-Standalone Agensi-distributed, XAUUSD-first analysis skill. Separate from the private Jarvis Android app and MT5 bridge. No broker execution, hosted service, private endpoint, credential, or external signup dependency.
+## Purpose
+Standalone Agensi marketplace skill performing on-demand XAUUSD market scans using Agensi-attached market-data tools and returning conditional trade plans. Value comes from systematic workflow, data-quality gates, calculations and decision rules—not a hosted service.
 
-## User value
-Convert verified market data into a reproducible report with multi-timeframe structure, EMA 9/21/50, Wilder RSI 14, Wilder ATR 14, regime classification, conditional scenarios and risk caveats.
-
-## Operating model
-On-demand analysis only. Default H1 + M15. Optional M5/H4 only when requested and supported. No background 5-second scanning or monitoring.
-
-## Data contract
-Required candle fields: timestamp/open/high/low/close. Optional volume/provider symbol/source timestamp. Accept only verified Gold Spot / XAU vs USD; provider alias such as XAU/USD must be disclosed. Never substitute ETF/futures/miners/synthetic symbols.
-
-## Analytical rules
-- EMA alpha=2/(n+1), first-close seed unless provider convention is documented.
-- RSI14 and ATR14 use Wilder smoothing.
-- Structure uses confirmed 2-left/2-right pivots; breaks require candle close.
-- Setup checklist has five transparent factors and is not a probability.
-- Risk sizing requires verified broker contract specs; never assume lot size/tick value/leverage.
+## Buyer outcome
+Gold Spot/USD scan with H1 context, M15 setup analysis, EMA 9/21/50, Wilder RSI14, ATR14, confirmed swing structure, regime classification, conditional long/short plans and reasoned no-trade state.
 
 ## Agensi integration
-Attach actual working Agensi tools for symbol lookup, OHLCV candles and quote. Public Twelve Data tool catalogue labels are candidate capabilities, not evidence of XAUUSD support. Record actual tool IDs/schemas, symbol mapping, intervals, timestamps, delay and current tool costs after authenticated testing.
+Configure up to three actual tools: Twelve Data symbol search, OHLCV time series and quote/current price. Runtime definitions and actual responses govern. Verify XAUUSD/XAU/USD explicitly and confirm H1/M15 support. Do not assume commodity support from generic tool descriptions.
+
+## Run model
+On demand only. H1/M15 default; M5/H4 optional. No background polling.
+
+## Quantitative rules
+- EMA 9/21/50, alpha=2/(n+1), first-close seed unless source convention documented.
+- Wilder RSI14 and ATR14.
+- Confirmed 2-left/2-right pivots; no look-ahead.
+- Structure breaks require completed candle close.
+- Objective trigger, invalidation, structural target and R:R disclosure.
+- No lot sizing without verified broker contract specifications.
+
+## Product boundary
+No order execution, broker account access, customer token issuance, private API, bridge, hosted server, external signup or push notification. Data tools are read-only; the skill returns conditional signals and research plans.
 
 ## Release gates
-No fabricated values; no execution; no private infrastructure dependency; calculations validated; stale/ambiguous data stops setup assessment; both sides and invalidations shown; limitations disclosed; ZIP only contains reviewed text/code.
+Actual Agensi data calls return Gold Spot/USD; H1/M15 support verified; timestamps and OHLC validate; calculations pass test vectors; stale/ambiguous data blocks trade-ready states; long and short cases assessed without forced signals; tool costs disclosed where returned.
