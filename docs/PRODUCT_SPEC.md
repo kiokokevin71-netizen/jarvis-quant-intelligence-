@@ -1,23 +1,32 @@
-# Jarvis XAUUSD Quant Scanner v2.2.0
+# Jarvis Quant Intelligence — Product Specification v2.3.0
 
-## Purpose
-Standalone Agensi marketplace skill performing on-demand Gold Spot/USD scans from Agensi-attached Twelve Data tools and returning conditional trade plans.
+## Definition
+A self-contained Agensi marketplace skill for on-demand quantitative analysis of Gold Spot/USD (XAU/USD). It consumes only market-data tools attached through Agensi and returns a reproducible research report with explicit data-quality gates and one primary decision state.
 
-## Verified integration evidence
-User's Agensi-connected Claude tests report:
-- Symbol search confirms XAU/USD, Gold Spot / US Dollar.
-- Time series supports 15min and 1h; 1,000 M15 bars returned at $0 in a test, with remaining rows retrieved through read_result paging.
-- Tool arguments: symbol.search requires symbol; time-series requires symbol and interval, optionally outputsize (max 5000), start_date and end_date; quote requires symbol and optionally interval. Arguments are under request.queryParams.
-- Candle timestamps are naive YYYY-MM-DD HH:MM:SS strings representing candle opening time; OHLC values are strings.
-- timezone=UTC worked in a test, but it is absent from the published Agensi schema. Prefer it if accepted; otherwise explicitly localize with confirmed Australia/Sydney IANA timezone.
-- Quote response lacks bid/ask and last_quote_at was unchanged while quote price changed. It cannot establish tick freshness.
-These are user-run integration observations, not a guarantee that provider behavior will never change.
+## Scope
+Resolve exact Gold Spot/USD identity; retrieve M15 and H1 OHLC history and optional quote; page through results; validate timestamps, OHLC, duplicates and forming bars; calculate EMA9/21/50, Wilder RSI14 and Wilder ATR14; identify confirmed 2-left/2-right pivots and close-based breaks; classify structure, EMA alignment and volatility separately; evaluate long and short independently; report actual tool usage and cost.
 
-## Processing
-Request 1,000 bars for M15 and H1 where possible. Preserve raw data. Convert timestamps to UTC using explicit offsets or confirmed IANA timezone. Exclude forming candles based on open timestamp + interval. Validate OHLC, sort, deduplicate and report all exclusions. Never discard low-range bars or weekend bars without a documented and independently verified session/holiday calendar.
+## Data sufficiency
+- 60 completed valid bars per timeframe: calculation minimum.
+- 200: standard scan target.
+- 1,000 clean completed bars per timeframe: extended validation target.
+- Extended validation is met only if BOTH M15 and H1 each have at least 1,000 valid completed candles after validation and documented calendar exclusions.
+- Latest creator attempt did not meet target: 190 M15 and 201 H1; further calls returned busy. Do not describe this as completed extended validation.
 
-## Analysis
-EMA 9/21/50, Wilder RSI14, ATR14; H1 context and M15 setups; confirmed pivots and close-based breaks; conditional long/short scenarios with trigger, invalidation, targets and modelled R:R.
+## Creator-run integration observations
+Agensi-connected Twelve Data tests resolved XAU/USD as Gold Spot / US Dollar and returned M15/H1 history. A 1,000-row M15 request was quoted $0.00 in one test; initial preview showed 20 rows and remaining rows were retrieved through Agensi read_result paging. Arguments used request.queryParams, but live schemas govern. Timestamps were timezone-naive YYYY-MM-DD HH:MM:SS candle OPEN times; OHLC values were strings. timezone=UTC worked in one test but was absent from published schema. Use explicit IANA timezone conversion if UTC cannot be requested. The tested quote response lacked bid/ask, spread and volume; last_quote_at did not update with price and quote timestamp represented a daily bar start. Neither proves tick freshness. Revalidate all behavior at runtime.
+
+## Integrity
+Preserve raw rows. Convert timestamps using explicit offsets or confirmed IANA timezone. Exclude a bar until open timestamp + interval <= current UTC. Validate finite positive OHLC, high/low bounds, chronological order and duplicates. Do not remove flat bars or guess weekend/holiday sessions. Exclude closed-session bars only using a documented, independently verified calendar. Report all counts and exclusion reasons.
+
+## Indicators and structure
+EMA uses SMA(n) seed and alpha 2/(n+1). Wilder RSI14 seeds with arithmetic mean of first 14 gains/losses. Wilder ATR14 seeds with mean of first 14 true ranges, including prior-close gaps. All use completed bars. Confirmed pivots require two left and two right completed bars. Breaks require candle close beyond prior confirmed pivot.
+
+## Qualification
+H1 is context; M15 is setup. Evaluate long and short independently. Require objective trigger, invalidation, meaningful target and defensible reward/risk. Missing spread means R:R is BEFORE UNKNOWN TRANSACTION COSTS, not spread-adjusted. No lot sizing without verified broker contract metadata.
 
 ## Limitations
-No bid/ask, spread or volume in tested responses. Do not claim spread-adjusted R:R, liquidity/volume confirmation or reliable tick freshness. Any independent execution must revalidate the setup on the buyer's own broker feed. This skill does not execute trades or connect to MT4/MT5.
+No tested bid/ask, spread or volume. Quote freshness was not established. No verified session/holiday calendar. No broker execution, account access, bridge, private server, external API key, background polling or profit guarantee. Closed-market historical context is allowed; live-entry claims are not.
+
+## Release gate
+See tests/acceptance_checklist.md. Do not claim 1,000-candle validation until evidence shows >=1,000 clean completed bars in EACH timeframe.
