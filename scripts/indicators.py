@@ -71,8 +71,11 @@ def confirmed_pivots(highs,lows,left=2,right=2):
     return {"highs":ph,"lows":pl}
 
 def percentile_rank(values):
+    """Rank the latest ATR against prior valid ATR observations (exclude itself)."""
     v=[float(x) for x in values if x is not None and math.isfinite(float(x))]
-    return None if not v else 100.0*sum(x<=v[-1] for x in v)/len(v)
+    if len(v)<2: return None
+    reference,current=v[:-1],v[-1]
+    return 100.0*sum(x<=current for x in reference)/len(reference)
 
 def _last(values,rows):
     for i in range(len(values)-1,-1,-1):
