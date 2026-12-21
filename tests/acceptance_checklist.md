@@ -1,35 +1,58 @@
-# Acceptance Checklist v2.2.0
+# Acceptance Checklist v2.3.0
 
-## Agensi / Twelve Data evidence (user-run tests)
-- [x] Agensi MCP connected in Claude.
-- [x] XAU/USD identified as Gold Spot / US Dollar.
-- [x] M15 and H1 OHLC time series returned.
-- [x] 1,000 M15 candles requested in one call at $0; response paging via read_result required.
-- [x] Candle timestamps observed as timezone-naive strings representing candle OPEN time.
-- [x] timezone=UTC worked in test, although not listed in published Agensi tool schema.
-- [x] Quote has no bid/ask; last_quote_at did not update while price changed.
-- [ ] Capture raw tool response and exact request/response schema as a regression fixture.
-- [ ] Verify timezone=UTC accepted by actual Agensi runtime for both M15 and H1.
-- [ ] Verify timestamp semantics and quote fields after provider/tool updates.
+## Agensi integration
+- [x] Creator's Agensi MCP connected.
+- [x] XAU/USD resolved as Gold Spot / US Dollar.
+- [x] M15 and H1 time series returned.
+- [x] One 1,000-row M15 request quoted $0.00 in a creator test.
+- [x] Result paging was needed beyond initial preview.
+- [x] Timestamps observed as timezone-naive candle OPEN times.
+- [x] UTC parameter worked in one test but was absent from published schema.
+- [x] Tested quote lacked bid/ask, spread and volume; quote timestamp fields did not establish tick freshness.
+- [ ] Capture raw fixtures and exact schemas for both timeframes.
+- [ ] Recheck live schema, pricing, paging and timezone behavior.
+- [ ] Independently verify provider XAU/USD session calendar.
 
-## Candle normalization
+## Data sufficiency
+- [x] 60-candle calculation minimum documented.
+- [x] 200-candle standard target documented.
+- [x] 1,000 clean completed candles EACH timeframe required for extended validation.
+- [x] Latest creator sample recorded honestly: 190 M15 / 201 H1; busy prevented further retrieval.
+- [ ] Obtain >=1,000 clean completed M15 candles.
+- [ ] Obtain >=1,000 clean completed H1 candles.
+- [ ] Preserve raw data and document every exclusion.
+- [ ] Verify coverage, timestamps and interval continuity.
+
+## Candle integrity
 - [x] Explicit IANA timezone required for naive timestamps.
-- [x] Incomplete bars excluded using open timestamp + interval.
-- [x] OHLC numeric/finite/positive and high/low bounds validated.
-- [x] Duplicate timestamps detected and counted.
-- [x] No automatic session/holiday filter; calendar not verified.
-- [ ] Regression-test against captured 1,000-bar M15 and H1 samples.
-- [ ] Reconcile weekend bars with a provider-confirmed session/holiday calendar before filtering.
+- [x] Unfinished bars excluded by open timestamp + interval.
+- [x] OHLC finite/positive and bounds validated.
+- [x] Duplicate timestamps counted.
+- [x] No flat-bar deletion or guessed session schedule.
+- [ ] Test DST conversion on captured fixture.
+- [ ] Test malformed-row accounting and all rejection counts.
 
-## Signal quality
-- [ ] EMA 9/21/50, Wilder RSI14 and ATR14 match independent fixtures.
-- [ ] Both long and short scenarios assessed.
-- [ ] Freshness logic does not rely on last_quote_at alone.
-- [ ] No spread, volume or liquidity claims without those fields.
-- [ ] Stale/ambiguous data returns no-trade.
-- [ ] Broker quote revalidation required before any independent execution.
+## Indicator engine
+- [x] SMA-seeded EMA implementation added.
+- [x] Wilder RSI14 implementation added.
+- [x] Wilder ATR14 implementation added.
+- [x] Strict 2-left/2-right confirmed pivots added.
+- [x] ATR empirical percentile rank added.
+- [ ] Compare against independent trusted implementation on fixed real data.
+- [ ] Validate both timeframes using >=1,000-candle fixtures.
+- [ ] Test edge cases and warm-up behavior.
+
+## Signal qualification
+- [x] Long and short evaluated independently.
+- [x] Closed market is historical context only, not live entry.
+- [x] Missing spread cannot be called spread-adjusted R:R.
+- [x] No lot sizing without broker contract metadata.
+- [ ] Replay labelled setups and no-trade cases.
+- [ ] Verify stale/unknown data cannot qualify a setup.
 
 ## Marketplace release
-- [ ] ZIP includes all referenced files and root SKILL.md.
-- [ ] No broker bridge, server, customer token, credentials or external API.
-- [ ] Security scan and human review passed.
+- [ ] ZIP root contains SKILL.md and all referenced files.
+- [ ] No external server, bridge, customer token or API key.
+- [ ] Run current Agensi automated security scan.
+- [ ] Review listing metadata, tools, permissions and demo.
+- [ ] Submit only after creator approval.
