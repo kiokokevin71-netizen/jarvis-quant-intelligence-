@@ -1,38 +1,35 @@
-# Acceptance Checklist v2.1.0
+# Acceptance Checklist v2.2.0
 
-## Agensi connection and provider
-- [x] Agensi connector successfully connected in user's Claude account (user-reported).
-- [x] Twelve Data symbol search returned Gold Spot / USD (user-reported test).
-- [x] Twelve Data returned XAU/USD M15 and H1 candles (user-reported test).
-- [x] Quote tool returned quote fields, but no bid/ask (user-reported test).
-- [ ] Capture exact tool schemas, raw response examples, and provider timestamp configuration.
-- [ ] Confirm exact candle timestamp convention (opening vs closing time).
-- [ ] Confirm source timezone is Australia/Sydney for this tool configuration.
-- [ ] Confirm provider's gold market session calendar before enabling any session filter.
-- [ ] Re-test quote freshness and source metadata; underlying venue/source was not disclosed.
+## Agensi / Twelve Data evidence (user-run tests)
+- [x] Agensi MCP connected in Claude.
+- [x] XAU/USD identified as Gold Spot / US Dollar.
+- [x] M15 and H1 OHLC time series returned.
+- [x] 1,000 M15 candles requested in one call at $0; response paging via read_result required.
+- [x] Candle timestamps observed as timezone-naive strings representing candle OPEN time.
+- [x] timezone=UTC worked in test, although not listed in published Agensi tool schema.
+- [x] Quote has no bid/ask; last_quote_at did not update while price changed.
+- [ ] Capture raw tool response and exact request/response schema as a regression fixture.
+- [ ] Verify timezone=UTC accepted by actual Agensi runtime for both M15 and H1.
+- [ ] Verify timestamp semantics and quote fields after provider/tool updates.
 
-## Data cleaning
-- [x] Add timezone-aware timestamp normalization.
-- [x] Require explicit timezone for naive timestamps.
-- [x] Exclude unfinished candles based on interval and timestamp convention.
-- [x] Validate positive finite OHLC and high/low bounds.
-- [x] Track duplicate, forming and session-filtered bar counts.
-- [ ] Test cleaner against captured raw Agensi responses.
-- [ ] Determine whether weekend flat bars are provider filler using official session metadata; never delete flat bars solely because OHLC values repeat.
-- [ ] Keep raw response for audit.
+## Candle normalization
+- [x] Explicit IANA timezone required for naive timestamps.
+- [x] Incomplete bars excluded using open timestamp + interval.
+- [x] OHLC numeric/finite/positive and high/low bounds validated.
+- [x] Duplicate timestamps detected and counted.
+- [x] No automatic session/holiday filter; calendar not verified.
+- [ ] Regression-test against captured 1,000-bar M15 and H1 samples.
+- [ ] Reconcile weekend bars with a provider-confirmed session/holiday calendar before filtering.
 
-## Signal analysis
-- [ ] EMA 9/21/50, Wilder RSI14 and ATR14 match independent test vectors.
-- [ ] H1 bias and M15 setup shown.
-- [ ] Long and short assessed independently.
-- [ ] Trigger, invalidation, stop and target references explicit.
-- [ ] Stale/ambiguous data produces no-trade state.
-- [ ] No spread-adjusted R:R claim when bid/ask is unavailable.
-- [ ] No volume/liquidity confirmation when volume is unavailable.
-- [ ] Broker quote revalidation explicitly required before independent execution.
+## Signal quality
+- [ ] EMA 9/21/50, Wilder RSI14 and ATR14 match independent fixtures.
+- [ ] Both long and short scenarios assessed.
+- [ ] Freshness logic does not rely on last_quote_at alone.
+- [ ] No spread, volume or liquidity claims without those fields.
+- [ ] Stale/ambiguous data returns no-trade.
+- [ ] Broker quote revalidation required before any independent execution.
 
-## Marketplace
-- [ ] ZIP contains root SKILL.md and all referenced files.
-- [ ] No private bridge, server, credentials, API key, customer token or broker login.
-- [ ] Listing claims match actual tested behavior.
-- [ ] Agensi security scan and human review passed.
+## Marketplace release
+- [ ] ZIP includes all referenced files and root SKILL.md.
+- [ ] No broker bridge, server, customer token, credentials or external API.
+- [ ] Security scan and human review passed.
