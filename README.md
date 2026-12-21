@@ -24,7 +24,7 @@ A standalone, analysis-only AI-agent skill designed for marketplace distribution
 
 ## Marketplace packaging
 
-The primary deliverable is `SKILL.md`. Package the skill folder as a ZIP for submission through the Agensi creator workflow. The skill discovers and uses only market-data tools actually exposed by the host agent; it does not assume undocumented Agensi tool names or schemas.
+The primary deliverable is `SKILL.md`. Package the skill folder as a ZIP for submission through the Agensi creator workflow. The intended Agensi data path uses Twelve Data symbol search, OHLCV time series, and quote tools. Agensi publicly lists these capabilities, but the actual tool IDs, schemas, supported XAUUSD symbol, and data freshness must be verified in an authenticated agent before the listing is advertised as live-gold capable. The skill must not assume undocumented tool names or schemas.
 
 ## Product positioning
 
