@@ -1,27 +1,23 @@
-# Jarvis XAUUSD Quant Scanner v2.0.0
+# Jarvis XAUUSD Quant Scanner v2.2.0
 
 ## Purpose
-Standalone Agensi marketplace skill performing on-demand XAUUSD market scans using Agensi-attached market-data tools and returning conditional trade plans. Value comes from systematic workflow, data-quality gates, calculations and decision rules—not a hosted service.
+Standalone Agensi marketplace skill performing on-demand Gold Spot/USD scans from Agensi-attached Twelve Data tools and returning conditional trade plans.
 
-## Buyer outcome
-Gold Spot/USD scan with H1 context, M15 setup analysis, EMA 9/21/50, Wilder RSI14, ATR14, confirmed swing structure, regime classification, conditional long/short plans and reasoned no-trade state.
+## Verified integration evidence
+User's Agensi-connected Claude tests report:
+- Symbol search confirms XAU/USD, Gold Spot / US Dollar.
+- Time series supports 15min and 1h; 1,000 M15 bars returned at $0 in a test, with remaining rows retrieved through read_result paging.
+- Tool arguments: symbol.search requires symbol; time-series requires symbol and interval, optionally outputsize (max 5000), start_date and end_date; quote requires symbol and optionally interval. Arguments are under request.queryParams.
+- Candle timestamps are naive YYYY-MM-DD HH:MM:SS strings representing candle opening time; OHLC values are strings.
+- timezone=UTC worked in a test, but it is absent from the published Agensi schema. Prefer it if accepted; otherwise explicitly localize with confirmed Australia/Sydney IANA timezone.
+- Quote response lacks bid/ask and last_quote_at was unchanged while quote price changed. It cannot establish tick freshness.
+These are user-run integration observations, not a guarantee that provider behavior will never change.
 
-## Agensi integration
-Configure up to three actual tools: Twelve Data symbol search, OHLCV time series and quote/current price. Runtime definitions and actual responses govern. Verify XAUUSD/XAU/USD explicitly and confirm H1/M15 support. Do not assume commodity support from generic tool descriptions.
+## Processing
+Request 1,000 bars for M15 and H1 where possible. Preserve raw data. Convert timestamps to UTC using explicit offsets or confirmed IANA timezone. Exclude forming candles based on open timestamp + interval. Validate OHLC, sort, deduplicate and report all exclusions. Never discard low-range bars or weekend bars without a documented and independently verified session/holiday calendar.
 
-## Run model
-On demand only. H1/M15 default; M5/H4 optional. No background polling.
+## Analysis
+EMA 9/21/50, Wilder RSI14, ATR14; H1 context and M15 setups; confirmed pivots and close-based breaks; conditional long/short scenarios with trigger, invalidation, targets and modelled R:R.
 
-## Quantitative rules
-- EMA 9/21/50, alpha=2/(n+1), first-close seed unless source convention documented.
-- Wilder RSI14 and ATR14.
-- Confirmed 2-left/2-right pivots; no look-ahead.
-- Structure breaks require completed candle close.
-- Objective trigger, invalidation, structural target and R:R disclosure.
-- No lot sizing without verified broker contract specifications.
-
-## Product boundary
-No order execution, broker account access, customer token issuance, private API, bridge, hosted server, external signup or push notification. Data tools are read-only; the skill returns conditional signals and research plans.
-
-## Release gates
-Actual Agensi data calls return Gold Spot/USD; H1/M15 support verified; timestamps and OHLC validate; calculations pass test vectors; stale/ambiguous data blocks trade-ready states; long and short cases assessed without forced signals; tool costs disclosed where returned.
+## Limitations
+No bid/ask, spread or volume in tested responses. Do not claim spread-adjusted R:R, liquidity/volume confirmation or reliable tick freshness. Any independent execution must revalidate the setup on the buyer's own broker feed. This skill does not execute trades or connect to MT4/MT5.
