@@ -1,18 +1,23 @@
 # Changelog
 
+## 2.3.0
+- Reframed product as Jarvis Quant Intelligence with a complete auditable scan contract.
+- Added 60-candle calculation minimum, 200-candle standard target and 1,000-clean-candle extended validation target for EACH timeframe.
+- Recorded latest creator sample honestly: 190 M15 / 201 H1; extended validation NOT PASSED.
+- Added controlled busy handling, result pagination, quote-before-call cost discipline and actual tool-cost ledger.
+- Clarified closed-market historical context versus live-entry eligibility.
+- Prohibited guessed weekend/holiday filtering and pattern-based flat-candle deletion.
+- Added ATR percentile requirements, independent long/short qualification and broker-feed caveats.
+- Added deterministic indicator engine and tests.
+
 ## 2.2.0
-- Integrated the user's Agensi-connected Twelve Data test results and exact tool parameter contract.
-- Documented confirmed Gold Spot/USD identity, M15/H1 intervals and 1,000-candle request.
-- Standardized UTC retrieval where the tool accepts the timezone query parameter; documented Australia/Sydney fallback using IANA timezone conversion.
-- Documented candle timestamps as opening times and excluded forming candles.
-- Removed automatic approximate weekend/session filtering because provider calendar and holiday behavior are not independently verified.
-- Documented that quote timestamp did not reliably update with quote price; no tick freshness claim, bid/ask, spread or volume claims.
+- Integrated creator's Agensi-connected Twelve Data observations, XAU/USD identity, M15/H1 intervals, candle-open timestamp semantics, UTC preference and quote-field limitations.
+- Documented missing bid/ask/spread/volume and unreliable quote timestamp fields.
+- Removed guessed session filtering.
 
 ## 2.1.0
-- Added timezone-aware candle normalization and incomplete-bar exclusion helper.
-- Documented absence of bid/ask, spread and volume in tested responses.
+- Added timezone-aware candle normalization and unfinished-bar exclusion.
 
 ## 2.0.0
-- Repositioned as an Agensi-native, on-demand XAUUSD quant scanner.
-- Added conditional long/short plan workflow and data-quality gates.
+- Repositioned as Agensi-native on-demand XAUUSD scanner.
 - Removed broker execution, MT4/MT5 bridge, customer tokens and external service dependencies.
