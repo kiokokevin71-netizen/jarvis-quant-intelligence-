@@ -1,63 +1,24 @@
 # Jarvis Quant Intelligence — Market Framework
 
-## 1. Timeframe hierarchy
-- H4: macro structure only when explicitly requested and data is available.
-- H1: primary directional context.
-- M15: primary setup/confirmation context.
-- M5: optional refinement; never let it override H1 structure without explaining the conflict.
+## Timeframe hierarchy
+Default: H1 directional context + M15 setup context. M5 is optional entry refinement; H4 is optional higher-level context. Only use intervals actually returned by the attached data tools.
 
-The default report uses H1 + M15. A timeframe is not supported until the data tool returns it.
+## Confirmed swings
+Use a 2-left/2-right pivot. A pivot high must exceed the highs of the two candles before and after it; a pivot low must be below the lows of those four candles. It is not confirmed until the two right-side candles close. Equal highs/lows form a cluster, not an invented unique level.
 
-## 2. Swing identification
-Use a confirmed 2-left/2-right pivot:
-- Pivot high at candle i when its high is strictly greater than the highs of i-2, i-1, i+1 and i+2.
-- Pivot low at candle i when its low is strictly lower than the lows of i-2, i-1, i+1 and i+2.
-- A pivot becomes knowable only after candle i+2 closes. Do not backdate confirmation.
-- If equal highs/lows occur, mark a clustered level rather than inventing a unique pivot.
+Rising confirmed highs and lows = rising structure. Falling confirmed highs and lows = falling structure. Overlapping swings = range. Conflicting evidence = transition/unclear.
 
-Rising sequence: higher confirmed highs and higher confirmed lows.  
-Falling sequence: lower confirmed highs and lower confirmed lows.  
-Range: repeated overlap with no sustained sequence.  
-Transition: evidence conflicts or a break is not yet followed by continuation.
+## Breaks and sweeps
+A bullish break requires a completed candle close above the prior confirmed swing high. A bearish break requires a close below the prior confirmed swing low. Wick-only breaches are not breaks. A wick beyond a swing followed by a close back inside may be described as a potential sweep; it does not prove stop-hunting or reveal resting orders.
 
-## 3. Break and sweep definitions
-- Bullish break: completed candle closes above the prior confirmed swing high.
-- Bearish break: completed candle closes below the prior confirmed swing low.
-- Wick-only breach: not a confirmed break.
-- Potential sweep: wick trades beyond a confirmed swing, then candle closes back inside. This is a descriptive pattern only; it does not prove stop-hunting or reveal order-book liquidity.
+## Indicators
+EMA 9/21/50 alignment is context, not an entry signal. RSI14 above/below 50 supports positive/negative momentum; 70/30 are stretched references, not automatic reversals. ATR14 measures volatility, not direction. Label volatility low/normal/elevated only against a stated recent comparison window.
 
-## 4. EMA / RSI / ATR interpretation
-EMA9/21/50 stack indicates alignment, not a standalone signal. Consider slopes and price location.
-RSI14 above 50 supports positive momentum; below 50 supports negative momentum. 70/30 are stretched references, not automatic reversal triggers.
-ATR14 measures range/volatility, not direction. Compare with a recent rolling history before assigning low/normal/elevated labels.
+## Regime
+Trend: structure and EMA alignment broadly agree. Range: swings overlap and EMA stack is mixed/flat. Transition: recent close-based break without established follow-through. Unclear: inadequate/conflicting data.
 
-## 5. Regime classification
-Trend: structure sequence and EMA alignment broadly agree.
-Range: confirmed swings overlap and EMA stack is mixed/flat.
-Transition: recent close-based break or structural shift, but follow-through is not established.
-Unclear: insufficient or conflicting evidence.
+## Five-factor setup checklist
+One point each: (1) higher timeframe structure agrees; (2) setup timeframe structure agrees; (3) EMA stack agrees; (4) RSI momentum agrees; (5) ATR/stop geometry is coherent. Missing evidence = unknown, not a negative market fact. Score is not a probability, win rate, backtest or expected return.
 
-Do not force a regime if the available candles do not support one.
-
-## 6. Setup-quality checklist
-Award one point only when the factor is supported by returned data:
-1. Higher timeframe structure agrees.
-2. Setup timeframe structure agrees.
-3. EMA9/21/50 alignment agrees.
-4. RSI14 momentum supports the direction.
-5. ATR/stop geometry is coherent.
-
-Missing factor = unknown, not a negative point. Score is not a probability, backtest result, edge estimate or recommendation.
-
-## 7. Scenario design
-Every scenario states:
-- directional hypothesis;
-- evidence supporting it;
-- evidence contradicting it;
-- trigger that must occur;
-- invalidation that disproves it;
-- relevant confirmed swing/zone and timeframe;
-- checklist score;
-- confidence label and rationale.
-
-If there is no trigger, scenario remains monitor-only. If invalidation has already occurred, mark invalidated.
+## Scenarios
+Each direction must include hypothesis, evidence for, evidence against, trigger, invalidation, reference levels/timeframe, checklist score and qualitative confidence. If no trigger exists, status is monitor-only. If invalidation has occurred, mark invalidated.
