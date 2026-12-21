@@ -3,29 +3,27 @@
 ## Name
 Jarvis XAUUSD Quant Scanner
 
-## Short summary
-On-demand XAUUSD scanner: validates gold data, calculates EMA/RSI/ATR, reads H1/M15 structure and returns conditional long/short trade plans—or a clear no-trade decision.
+## Summary
+On-demand XAUUSD scanner: validates Gold Spot/USD candles, calculates EMA/RSI/ATR, reads H1/M15 structure and returns conditional long/short plans—or a clear no-trade decision.
 
-## Full description
-Jarvis XAUUSD Quant Scanner turns Agensi market data into a disciplined gold-trading brief. It resolves Gold Spot/USD, retrieves available H1 and M15 candles and a current quote, validates source and timestamps, then calculates EMA 9/21/50, Wilder RSI14 and ATR14.
+## Description
+Jarvis XAUUSD Quant Scanner turns Agensi Twelve Data market data into a disciplined gold-trading brief. Its XAU/USD symbol, M15/H1 candles and 1,000-candle M15 request have been tested by the creator through a connected Agensi account.
 
-It evaluates confirmed swing structure, close-based breaks, trend/range/transition regimes and volatility. It compares bullish and bearish scenarios and returns a conditional plan with an objective trigger, invalidation, structural targets and modelled risk/reward—or explains exactly why no trade qualifies.
+It validates OHLC values and timestamps, converts timezone-naive candle-open timestamps using UTC where supported (or a confirmed IANA source timezone), excludes incomplete candles, calculates EMA 9/21/50, Wilder RSI14 and ATR14, evaluates structure and volatility, then returns conditional long/short scenarios or explains why no trade qualifies.
 
 ## Features
-- Automated on-demand XAUUSD data retrieval and validation.
-- H1/M15 trend and structure scan.
-- EMA 9/21/50, Wilder RSI14 and ATR14 calculations.
-- Conditional long/short scenarios, triggers, invalidation and target logic.
-- Data freshness and risk/reward checks with explicit no-trade states.
-
-## Tool requirements
-Attach actual Agensi Twelve Data tools for symbol search, OHLCV time series and quote. Confirm returned symbol is Gold Spot/USD (XAUUSD or provider alias XAU/USD) and M15/H1 are supported. Do not claim a verified live feed before a successful scan.
+- On-demand Gold Spot/USD retrieval using Agensi tools.
+- M15/H1 market structure and trend context.
+- EMA 9/21/50, Wilder RSI14 and ATR14.
+- Conditional triggers, invalidation, targets and modelled risk/reward.
+- Candle integrity and freshness gates with explicit no-trade states.
 
 ## Limitations
-On-demand signal-analysis skill, not an execution service. It does not connect to MT4/MT5, place orders, monitor continuously, send background notifications or guarantee results. Buyers need no external API key; Agensi tool charges are separate.
+Tested quote data did not provide bid/ask or volume; its last_quote_at did not reliably update with price. Do not use this feed alone for spread-aware scalping or claim tick-level freshness. Signals are conditional analysis, not orders. No MT4/MT5 connection, execution, background monitoring or profit guarantee. Agensi tool usage may be billed according to the host's current pricing.
 
-## Tags
-gold, xauusd, forex, trading-signals, quantitative-analysis, technical-analysis, risk-management, market-scanner
+## Required Agensi tools
+- Twelve Data symbol search.
+- Twelve Data OHLCV time series.
+- Twelve Data quote.
 
-## Price guidance
-Start free beta or $5–$9 introductory one-time price until scan quality and buyer feedback are established. Do not price on assumed performance.
+Confirm the actual runtime schema and XAU/USD availability before each release; provider capabilities can change.
