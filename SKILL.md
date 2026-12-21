@@ -61,6 +61,17 @@ Freshness labels:
 - STALE: older than two expected intervals during an open session.
 Do not issue a trade-ready conditional setup from STALE or UNKNOWN data. CLOSED/LAST AVAILABLE supports context only, not a claim of executable current entry.
 
+## Twelve Data candle cleaning
+The Twelve Data test environment returned timezone-naive Sydney-local timestamps, incomplete newest candles, and flat weekend/closed-session filler bars. Treat these as observed test-environment behavior, not a permanent provider guarantee.
+- Inspect the actual response format and account/tool timezone setting on every integration setup.
+- For timezone-naive timestamps, use the explicitly confirmed provider timezone (the test returned Australia/Sydney). Never apply a fixed +8-hour conversion; Sydney daylight-saving offsets change.
+- Treat time-series timestamps as candle opening times only if confirmed by the tool documentation/response convention. Exclude a candle until its open timestamp plus the requested interval is at or before current UTC time.
+- Use `scripts/clean_candles.py` to normalize timestamps and validate OHLC. Its optional `ny_gold` session profile is only an approximate session filter and must not be enabled until checked against the provider's own market calendar. Default is `none`.
+- Never delete a candle merely because it has zero range or repeats a prior close; a genuinely quiet market can produce such bars. Flag suspicious flat-bar runs and compare them with the provider session calendar. If the calendar cannot explain them, mark data quality uncertain and do not issue a trade-ready setup.
+- Keep the raw provider response for audit. Record counts removed as duplicate, forming, or outside an explicitly selected session.
+- Because the provider does not return bid/ask or volume in this test, do not calculate spread, liquidity, volume confirmation, or spread-adjusted entry/stop geometry. State this limitation in every report.
+- Broker-specific price differences mean a signal level from this feed must be rechecked against the customer's broker quote before any independent execution.
+
 ## Indicator definitions
 - EMA(n): alpha = 2/(n+1), seeded with first close unless provider documents another convention. Calculate EMA 9, 21 and 50.
 - RSI(14): Wilder smoothing. Initial average gain/loss is arithmetic mean of first 14 changes; subsequent average = (previous average × 13 + current value)/14. If average loss is zero and gain positive, RSI=100; if both are zero, RSI=50.
