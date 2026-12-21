@@ -1,45 +1,26 @@
-# Product specification — Jarvis Quant Intelligence
+# Product specification — Jarvis Quant Intelligence v1.0.0
 
 ## Product boundary
+Standalone Agensi-distributed, XAUUSD-first analysis skill. Separate from the private Jarvis Android app and MT5 bridge. No broker execution, hosted service, private endpoint, credential, or external signup dependency.
 
-This repository contains a separately distributable agent skill. It is intentionally isolated from `kiokokevin71-netizen/Jarvis`.
+## User value
+Convert verified market data into a reproducible report with multi-timeframe structure, EMA 9/21/50, Wilder RSI 14, Wilder ATR 14, regime classification, conditional scenarios and risk caveats.
 
-## Primary user value
-
-Turn available market data into a structured, transparent market analysis with explicit evidence, uncertainty, invalidation, and risk caveats.
-
-## Initial supported instrument
-
-XAUUSD when the host environment has a valid data source for it. Other instruments may be analysed when explicitly requested and supported by a market-data tool.
-
-## Agensi integration acceptance
-
-Agensi's public Finance catalogue lists Twelve Data capabilities for symbol search, intraday OHLCV time series, and forex/stock/crypto quotes. This is a documented candidate integration, not proof that XAUUSD is supported. Before release, attach the corresponding actual tools in the Agensi skill editor and run an authenticated smoke test for symbol resolution, M15/H1 candle retrieval, and a timestamped quote. Capture exact tool IDs, input schemas, output schemas, returned symbol, timestamps, and any tool charges. If spot gold cannot be resolved or candles cannot be retrieved, narrow the product claims or choose another verified provider/tool. Do not substitute gold ETFs or futures silently.
+## Operating model
+On-demand analysis only. Default H1 + M15. Optional M5/H4 only when requested and supported. No background 5-second scanning or monitoring.
 
 ## Data contract
+Required candle fields: timestamp/open/high/low/close. Optional volume/provider symbol/source timestamp. Accept only verified Gold Spot / XAU vs USD; provider alias such as XAU/USD must be disclosed. Never substitute ETF/futures/miners/synthetic symbols.
 
-The skill must inspect the actual tool schema and returned payload. It must not hardcode undocumented provider names, endpoint paths, parameter names, or response fields.
+## Analytical rules
+- EMA alpha=2/(n+1), first-close seed unless provider convention is documented.
+- RSI14 and ATR14 use Wilder smoothing.
+- Structure uses confirmed 2-left/2-right pivots; breaks require candle close.
+- Setup checklist has five transparent factors and is not a probability.
+- Risk sizing requires verified broker contract specs; never assume lot size/tick value/leverage.
 
-Required candle semantics:
-- timestamp
-- open
-- high
-- low
-- close
+## Agensi integration
+Attach actual working Agensi tools for symbol lookup, OHLCV candles and quote. Public Twelve Data tool catalogue labels are candidate capabilities, not evidence of XAUUSD support. Record actual tool IDs/schemas, symbol mapping, intervals, timestamps, delay and current tool costs after authenticated testing.
 
-Optional:
-- volume
-- provider symbol
-- timeframe
-- source timestamp / retrieval timestamp
-
-## Acceptance criteria
-
-1. No fabricated market values.
-2. No order execution or broker/account actions.
-3. Missing or stale data is clearly disclosed.
-4. Indicator definitions are explicit and reproducible.
-5. Risk sizing refuses to guess contract specifications.
-6. Output contains both supporting and contradictory evidence.
-7. Skill works without the private Jarvis server or MT5 bridge.
-8. No credentials or proprietary application source are included.
+## Release gates
+No fabricated values; no execution; no private infrastructure dependency; calculations validated; stale/ambiguous data stops setup assessment; both sides and invalidations shown; limitations disclosed; ZIP only contains reviewed text/code.
