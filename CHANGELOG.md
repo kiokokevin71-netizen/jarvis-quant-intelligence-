@@ -8,7 +8,7 @@
 - Clarified closed-market historical context versus live-entry eligibility.
 - Prohibited guessed weekend/holiday filtering and pattern-based flat-candle deletion.
 - Added ATR percentile requirements, independent long/short qualification and broker-feed caveats.
-- Added deterministic indicator engine and tests.
+- Added deterministic indicator engine, regression tests and a clean ZIP packaging utility.\n- Hardened timezone normalization to reject ambiguous/nonexistent DST timestamps; ATR percentile excludes the current observation from its reference sample.
 
 ## 2.2.0
 - Integrated creator's Agensi-connected Twelve Data observations, XAU/USD identity, M15/H1 intervals, candle-open timestamp semantics, UTC preference and quote-field limitations.
