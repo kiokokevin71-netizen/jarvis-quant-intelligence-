@@ -1,41 +1,51 @@
 # Jarvis Quant Intelligence
 
-A standalone, analysis-only AI-agent skill designed for marketplace distribution.
+**Version:** 1.0.0  
+**Product:** XAUUSD-first, analysis-only AI-agent skill  
+**Marketplace target:** Agensi
 
-**It is not the Jarvis Android app, MT5 bridge, broker connector, or trade execution engine.** It does not contain proprietary execution logic, credentials, or a dependency on Kevin's private infrastructure.
+Jarvis Quant Intelligence is a standalone market-research skill inspired by the analytical workflow of the Jarvis project. It is intentionally separate from the Jarvis Android application and MT5 bridge.
 
-## What it does
+## What buyers receive
 
-- Retrieves supported market data through tools available in the agent environment.
-- Validates OHLC candle integrity and data freshness.
-- Defines a consistent EMA / RSI / ATR analysis framework.
-- Evaluates market structure and volatility regimes.
-- Produces conditional bullish and bearish scenarios.
-- Calculates risk only when the necessary instrument specifications are verified.
-- Produces a structured, auditable market-intelligence report.
+- XAUUSD / Gold Spot USD instrument identity checks.
+- Multi-timeframe analysis (H1 directional context + M15 setup context; M5/H4 when requested and supported).
+- OHLC integrity and freshness validation.
+- EMA 9/21/50, Wilder RSI 14 and Wilder ATR 14 calculations.
+- Confirmed swing structure, close-based breaks and volatility-regime assessment.
+- Bullish and bearish conditional scenarios with triggers and invalidations.
+- A transparent five-factor setup checklist (not a probability model).
+- Risk arithmetic only when broker contract specifications are verified.
+- A consistent, auditable report format.
 
 ## What it does not do
 
-- Place, modify, or close trades.
-- Connect to MT5 or a broker.
-- Promise returns or provide guaranteed signals.
-- Invent market data or assume broker contract specifications.
-- Require access to the private Jarvis application or bridge.
+- Execute trades or connect to MT5, a broker, wallet or trading account.
+- Run continuously or monitor markets in the background.
+- Guarantee signals, returns, win rates or profitability.
+- Assume broker contract sizes, tick values, leverage or margin rules.
+- Depend on a private server, private API, or external paid sign-up.
 
-## Marketplace packaging
+## Package layout
 
-The primary deliverable is `SKILL.md`. Package the skill folder as a ZIP for submission through the Agensi creator workflow. The intended Agensi data path uses Twelve Data symbol search, OHLCV time series, and quote tools. Agensi publicly lists these capabilities, but the actual tool IDs, schemas, supported XAUUSD symbol, and data freshness must be verified in an authenticated agent before the listing is advertised as live-gold capable. The skill must not assume undocumented tool names or schemas.
+- `SKILL.md`: primary agent instructions and safety boundaries.
+- `scripts/indicators.py`: standalone standard-library indicator calculator.
+- `references/market-framework.md`: market-structure and scenario rubric.
+- `references/data-contract.md`: data retrieval, symbol identity and validation contract.
+- `templates/market-report.md`: report structure.
+- `tests/`: synthetic calculation vectors and release checklist.
+- `docs/AGENSI_LISTING.md`: listing copy and submission configuration.
 
-## Product positioning
+## Agensi data tools
 
-**Jarvis Quant Intelligence — disciplined market analysis, transparent calculations, conditional trade scenarios.**
+The intended integration uses Agensi-provided symbol search, OHLCV time series and quote capabilities. Agensi's current docs say tool selection is done in the submit/edit form after uploading the ZIP, tools are attached to the skill, and a skill may use up to 10 tools. The creator must select actual working entries. A public catalogue label is not proof that a specific symbol, timeframe or output schema works.
 
-Suggested initial listing price: **$19** (a test price, not a validated market price).
+The initial target is the exact instrument **XAUUSD / Gold Spot USD**. Provider formatting may return `XAU/USD`; the agent must verify the instrument identity and disclose the mapping. No substitute instrument is silently accepted.
 
-## Intellectual property and licensing
+## Important release status
 
-No open-source licence is included intentionally. Do not add a permissive licence or publish proprietary Jarvis application/bridge code here without an explicit decision by the owner.
+The skill package and local calculation logic are implemented. **Live XAUUSD feed compatibility is not yet verified**, because it requires selecting and running the actual Agensi data tools in Agensi's environment. Until a successful smoke test is captured, listing claims must say "XAUUSD analysis when a compatible data source is available", not "verified live XAUUSD feed".
 
-## Safety
+## Intellectual property
 
-Analysis only. Users must independently verify data, instrument specifications, trading costs, and suitability before making decisions.
+This repository contains no Jarvis Android source, MT5 bridge code, trading credentials, private endpoints, proprietary execution rules or account details. No licence is granted by this README.
