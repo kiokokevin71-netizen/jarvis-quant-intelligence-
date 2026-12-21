@@ -1,29 +1,34 @@
-# Agensi Listing — Jarvis XAUUSD Quant Scanner
+# Agensi Listing — Jarvis Quant Intelligence
 
 ## Name
-Jarvis XAUUSD Quant Scanner
+Jarvis Quant Intelligence — XAUUSD
 
 ## Summary
-On-demand XAUUSD scanner: validates Gold Spot/USD candles, calculates EMA/RSI/ATR, reads H1/M15 structure and returns conditional long/short plans—or a clear no-trade decision.
+Evidence-led Gold Spot/USD scanner. Validates H1/M15 candles, calculates EMA/RSI/ATR, reads confirmed structure and returns conditional scenarios—or explains why no trade qualifies.
 
 ## Description
-Jarvis XAUUSD Quant Scanner turns Agensi Twelve Data market data into a disciplined gold-trading brief. Its XAU/USD symbol, M15/H1 candles and 1,000-candle M15 request have been tested by the creator through a connected Agensi account.
+Jarvis Quant Intelligence is an on-demand quantitative research skill for Gold Spot / US Dollar (XAU/USD). It turns market data available through Agensi into a transparent gold-market report rather than inventing a signal from a few indicators.
 
-It validates OHLC values and timestamps, converts timezone-naive candle-open timestamps using UTC where supported (or a confirmed IANA source timezone), excludes incomplete candles, calculates EMA 9/21/50, Wilder RSI14 and ATR14, evaluates structure and volatility, then returns conditional long/short scenarios or explains why no trade qualifies.
+The skill verifies the exact instrument, retrieves H1 and M15 candles, follows result pagination, checks candle timestamps and OHLC integrity, excludes unfinished bars, and reports how much clean history is actually available. It calculates EMA 9/21/50, Wilder RSI 14 and Wilder ATR 14 using documented initialization. It evaluates confirmed swing structure, close-based breaks, volatility and long/short scenarios independently.
+
+Stale data, closed-market conditions, missing history, conflicting evidence or an invalid setup can produce an explicit NO TRADE result. It does not manufacture certainty.
 
 ## Features
-- On-demand Gold Spot/USD retrieval using Agensi tools.
-- M15/H1 market structure and trend context.
-- EMA 9/21/50, Wilder RSI14 and ATR14.
-- Conditional triggers, invalidation, targets and modelled risk/reward.
-- Candle integrity and freshness gates with explicit no-trade states.
+- Gold Spot/USD identity verification.
+- H1 context and M15 setup analysis.
+- Transparent candle cleaning, freshness and history coverage.
+- EMA 9/21/50, Wilder RSI 14 and Wilder ATR 14.
+- Confirmed pivots, close-based breaks and volatility percentiles.
+- Conditional triggers, invalidation, structure targets and modelled R:R.
+- Cost-aware Agensi tool workflow and auditable report.
+
+## Data coverage
+60 clean completed candles per timeframe is the calculation minimum; 200 is the standard scan target; 1,000 clean completed candles in BOTH timeframes is the extended validation target. The creator's latest run had only 190 M15 and 201 H1 candles because additional requests returned busy. Extended validation is not yet passed.
 
 ## Limitations
-Tested quote data did not provide bid/ask or volume; its last_quote_at did not reliably update with price. Do not use this feed alone for spread-aware scalping or claim tick-level freshness. Signals are conditional analysis, not orders. No MT4/MT5 connection, execution, background monitoring or profit guarantee. Agensi tool usage may be billed according to the host's current pricing.
+Tested quote response did not provide bid/ask, spread or volume. Quote timestamp fields did not establish reliable tick freshness. The skill does not claim spread-adjusted R:R, volume confirmation, liquidity analysis or tick-level live pricing. No verified provider session/holiday calendar is bundled, so flat bars are not deleted and weekend schedules are not guessed.
 
-## Required Agensi tools
-- Twelve Data symbol search.
-- Twelve Data OHLCV time series.
-- Twelve Data quote.
+Analysis only. No MT4/MT5 connection, order execution, broker credentials, hosted bridge, continuous polling or profit guarantee. Independent execution must revalidate price and conditions on the buyer's broker feed.
 
-Confirm the actual runtime schema and XAU/USD availability before each release; provider capabilities can change.
+## Tool requirements
+Compatible Agensi tools for Twelve Data symbol search, OHLC time series and optional quote. Exact live tool names, schemas, prices and responses must be inspected at runtime. Agensi tool usage charges, if any, are separate from listing price.
