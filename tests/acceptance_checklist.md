@@ -1,4 +1,4 @@
-# Acceptance Checklist v2.3.0
+# Acceptance Checklist v2.4.0
 
 ## Agensi integration
 - [x] Creator's Agensi MCP connected.
@@ -28,7 +28,11 @@
 - [x] Unfinished bars excluded by open timestamp + interval.
 - [x] OHLC finite/positive and bounds validated.
 - [x] Duplicate timestamps counted.
-- [x] No flat-bar deletion or guessed session schedule.
+- [x] No flat-bar deletion.
+- [x] Full-interval overlap with assumed closures tested, including DST weekends.
+- [x] 2-hour and 4-hour partial-overlap bars retained and flagged by default.
+- [x] 4-hour bars wholly inside the assumed weekend excluded and counted separately.
+- [ ] Verify session hours and holidays against a documented XAU/USD calendar.
 - [ ] Test DST conversion on captured fixture.
 - [ ] Test malformed-row accounting and all rejection counts.
 

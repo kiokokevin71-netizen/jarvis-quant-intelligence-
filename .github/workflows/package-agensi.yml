@@ -33,7 +33,7 @@ jobs:
       - name: Upload Agensi ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: jarvis-quant-intelligence-2.3.0
-          path: dist/jarvis-quant-intelligence-2.3.0.zip
+          name: jarvis-quant-intelligence-2.4.0
+          path: dist/jarvis-quant-intelligence-2.4.0.zip
           if-no-files-found: error
           retention-days: 30

@@ -1,6 +1,6 @@
 # Jarvis Quant Intelligence
 
-**Version 2.3.0 | Agensi-native XAUUSD research and signal-qualification skill**
+**Version 2.4.0 | Agensi-native XAUUSD research and signal-qualification skill**
 
 Jarvis Quant Intelligence performs an on-demand analysis of **Gold Spot / US Dollar (XAU/USD)** using market-data tools attached to the Agensi skill. It verifies the instrument, retrieves H1 and M15 history, validates candles and timestamps, calculates EMA 9/21/50, Wilder RSI 14 and Wilder ATR 14, evaluates confirmed market structure and volatility, then returns a conditional long/short scenario or a disciplined NO TRADE decision.
 

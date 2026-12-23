@@ -2,7 +2,7 @@
 name: jarvis-xauusd-quant-intelligence
 description: On-demand XAUUSD quantitative market scanner. Uses attached Agensi market-data tools to verify Gold Spot/USD, retrieve H1 and M15 candles, validate data quality and freshness, calculate EMA 9/21/50, Wilder RSI 14 and ATR 14, assess confirmed market structure and volatility, and produce evidence-backed conditional scenarios or a disciplined no-trade decision. Never places orders.
 summary: Evidence-led Gold Spot/USD analysis with transparent data checks, reproducible indicators and strict no-trade gates.
-version: 2.3.0
+version: 2.4.0
 tags: gold, xauusd, forex, quantitative-analysis, technical-analysis, market-structure, risk-management
 keywords: XAUUSD, Gold Spot USD, gold market scanner, EMA, Wilder RSI, ATR, market structure, intraday analysis, no trade
 use_cases: Scan XAUUSD; Validate a gold setup; Analyse H1 and M15 gold structure; Produce a conditional gold trading plan
@@ -74,9 +74,11 @@ These are observations, not guarantees. Reinspect live schemas and responses eve
 - If timestamps carry an explicit offset, honor it. If naive, localize only with a confirmed IANA source timezone. Never apply a fixed UTC offset.
 - Report raw input, duplicate, malformed/rejected, forming-bar, calendar-excluded and final valid completed counts.
 - Do not delete flat, quiet or small-range candles by pattern.
-- Do not guess Friday/Sunday hours or holiday lists. Exclude closed-session intervals only when a documented provider calendar or independently verified market calendar confirms closure.
-- Without a trustworthy calendar, preserve valid bars and disclose suspected session anomalies.
-- Daily breaks, holidays and weekends affect freshness/session status, not historical indicator arithmetic.
+- The feed can return near-flat filler candles while the market is closed. For intervals up to 60 minutes, clean_candles.py excludes by default any bar whose span [open, open + interval) overlaps Friday 17:00 to Sunday 18:00, the daily 17:00-18:00 break (America/New_York) or a supplied closed interval. Ending exactly at a closure start is not an overlap. Above 60 minutes and up to 4 hours, bars only partly overlapping the weekend or daily break are kept by default and marked session_overlap; bars wholly inside the assumed weekend are excluded. Report calendar_flagged and calendar_excluded separately, including wholly_in_assumed_weekend. Use long_bar_overlap=exclude only when the provider's aggregation and session behaviour are established, and record how in provider_session_basis. Supplied closed intervals exclude overlapping intraday bars at any intraday interval. Daily and longer bars are not calendar-filtered. State that this is an assumed usual-hours calendar, not provider-verified.
+- Holidays are not built in. Pass closed_intervals only for closures confirmed by a documented calendar; otherwise disclose that holiday bars may remain.
+- Report calendar exclusions by reason. Without Python, apply the same rule transparently.
+- While calendar_verified is false, never claim EXTENDED VALIDATION PASSED.
+- Indicator formulas are unchanged by the calendar; only which bars are included changes. Judge freshness against expected trading time.
 
 ## Timestamp and freshness
 Tested timestamps represent candle OPEN time. A candle is complete only when open_time + interval <= current UTC.

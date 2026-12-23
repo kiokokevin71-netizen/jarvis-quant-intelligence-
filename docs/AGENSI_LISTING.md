@@ -26,7 +26,7 @@ Stale data, closed-market conditions, missing history, conflicting evidence or a
 60 clean completed candles per timeframe is the calculation minimum; 200 is the standard scan target; 1,000 clean completed candles in BOTH timeframes is the extended validation target. The creator's latest run had only 190 M15 and 201 H1 candles because additional requests returned busy. Extended validation is not yet passed.
 
 ## Limitations
-Tested quote response did not provide bid/ask, spread or volume. Quote timestamp fields did not establish reliable tick freshness. The skill does not claim spread-adjusted R:R, volume confirmation, liquidity analysis or tick-level live pricing. No verified provider session/holiday calendar is bundled, so flat bars are not deleted and weekend schedules are not guessed.
+Tested quote response did not provide bid/ask, spread or volume. Quote timestamp fields did not establish reliable tick freshness. The skill does not claim spread-adjusted R:R, volume confirmation, liquidity analysis or tick-level live pricing. Bars up to 60 minutes overlapping the weekend or daily break are removed using assumed usual gold hours, not a provider-verified calendar. 2-hour and 4-hour bars that only partly overlap are kept and flagged by default; those wholly inside the assumed weekend are removed. No holiday list is bundled. Bars are never removed just for being flat.
 
 Analysis only. No MT4/MT5 connection, order execution, broker credentials, hosted bridge, continuous polling or profit guarantee. Independent execution must revalidate price and conditions on the buyer's broker feed.
 

@@ -8,13 +8,13 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION="2.3.0"
+VERSION="2.4.0"
 FILES=[
  "SKILL.md","README.md","CHANGELOG.md",
  "scripts/clean_candles.py","scripts/indicators.py",
  "docs/PRODUCT_SPEC.md","docs/AGENSI_LISTING.md",
  "templates/market-report.md",
- "tests/acceptance_checklist.md","tests/test_indicators.py"
+ "tests/acceptance_checklist.md","tests/test_indicators.py","tests/test_calendar.py"
 ]
 OUT=ROOT/"dist"/("jarvis-quant-intelligence-"+VERSION+".zip")
 
