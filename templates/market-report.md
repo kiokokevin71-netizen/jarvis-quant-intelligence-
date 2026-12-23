@@ -41,10 +41,20 @@ H1 structure; M15 structure; EMA alignment per timeframe; volatility regime and 
 **Seed / warm-up / calculation source / rounding:**  
 
 ## Long scenario
+| Checklist factor | Met / Not met / Unknown |
+|---|---|
+| Higher timeframe structure agrees | |
+| Setup timeframe structure agrees | |
+| EMA stack agrees | |
+| RSI momentum agrees | |
+| ATR/stop geometry is coherent | |
+
+**Score:** _/5 (not a probability; does not override qualification gates)
+
 Evidence for/against; qualification gates; trigger; entry reference; invalidation; targets; modelled R:R and cost caveat; cancellation condition; QUALIFIED / WATCH / NOT QUALIFIED.
 
 ## Short scenario
-Same fields as long scenario.
+Same fields as long scenario, including its own five-factor checklist and score.
 
 ## Limitations
 Missing bid/ask, spread, volume, quote timestamp reliability, session calendar, broker-feed differences and contract metadata.

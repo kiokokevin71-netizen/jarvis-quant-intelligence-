@@ -25,6 +25,8 @@ EMA uses SMA(n) seed and alpha 2/(n+1). Wilder RSI14 seeds with arithmetic mean 
 ## Qualification
 H1 is context; M15 is setup. Evaluate long and short independently. Require objective trigger, invalidation, meaningful target and defensible reward/risk. Missing spread means R:R is BEFORE UNKNOWN TRANSACTION COSTS, not spread-adjusted. No lot sizing without verified broker contract metadata.
 
+Each direction also reports a five-factor checklist score (higher-timeframe structure, setup-timeframe structure, EMA stack, RSI momentum, ATR/stop geometry), defined in SKILL.md. Unknown factors are disclosed. The score is not a probability and never overrides a qualification gate.
+
 ## Limitations
 No tested bid/ask, spread or volume. Quote freshness was not established. Session hours are assumed, not verified; no holiday list. No broker execution, account access, bridge, private server, external API key, background polling or profit guarantee. Closed-market historical context is allowed; live-entry claims are not.
 

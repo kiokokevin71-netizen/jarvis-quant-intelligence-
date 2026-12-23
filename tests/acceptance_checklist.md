@@ -32,6 +32,7 @@
 - [x] Full-interval overlap with assumed closures tested, including DST weekends.
 - [x] 2-hour and 4-hour partial-overlap bars retained and flagged by default.
 - [x] 4-hour bars wholly inside the assumed weekend excluded and counted separately.
+- [x] Five-factor setup checklist included in the packaged SKILL.md and report template.
 - [ ] Verify session hours and holidays against a documented XAU/USD calendar.
 - [ ] Test DST conversion on captured fixture.
 - [ ] Test malformed-row accounting and all rejection counts.

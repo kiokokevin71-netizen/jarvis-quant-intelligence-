@@ -11,6 +11,7 @@ Jarvis Quant Intelligence performs an on-demand analysis of **Gold Spot / US Dol
 - EMA 9/21/50, Wilder RSI 14 and Wilder ATR 14 with documented seeding.
 - Confirmed 2-left/2-right swing pivots and close-based structure breaks.
 - Long and short scenarios assessed independently.
+- Five-factor setup checklist per direction, defined in SKILL.md (not a probability).
 - Explicit trigger, invalidation, structure targets, modelled R:R and cancellation conditions where evidence supports them.
 - NO TRADE states for closed markets, stale feeds, insufficient history, conflicting structure or unqualified setups.
 - Tool-cost transparency; no hidden calls or buyer API keys.

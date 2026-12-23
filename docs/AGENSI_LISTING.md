@@ -9,7 +9,7 @@ Evidence-led Gold Spot/USD scanner. Validates H1/M15 candles, calculates EMA/RSI
 ## Description
 Jarvis Quant Intelligence is an on-demand quantitative research skill for Gold Spot / US Dollar (XAU/USD). It turns market data available through Agensi into a transparent gold-market report rather than inventing a signal from a few indicators.
 
-The skill verifies the exact instrument, retrieves H1 and M15 candles, follows result pagination, checks candle timestamps and OHLC integrity, excludes unfinished bars, and reports how much clean history is actually available. It calculates EMA 9/21/50, Wilder RSI 14 and Wilder ATR 14 using documented initialization. It evaluates confirmed swing structure, close-based breaks, volatility and long/short scenarios independently.
+The skill verifies the exact instrument, retrieves H1 and M15 candles, follows result pagination, checks candle timestamps and OHLC integrity, excludes unfinished bars, and reports how much clean history is actually available. It calculates EMA 9/21/50, Wilder RSI 14 and Wilder ATR 14 using documented initialization. It evaluates confirmed swing structure, close-based breaks, volatility and long/short scenarios independently, each with a five-factor checklist score (a structured summary, not a probability or win rate).
 
 Stale data, closed-market conditions, missing history, conflicting evidence or an invalid setup can produce an explicit NO TRADE result. It does not manufacture certainty.
 

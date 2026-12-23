@@ -122,6 +122,16 @@ Evaluate LONG and SHORT independently. A qualified conditional scenario requires
 - No lot sizing or cash risk without verified broker tick value, contract size, min/max/step volume, stop level and account currency.
 - The buyer's broker feed may differ from Twelve Data; independent execution requires broker-side revalidation.
 
+## Five-factor setup checklist
+Score LONG and SHORT separately. One point each:
+1. Higher timeframe structure agrees.
+2. Setup timeframe structure agrees.
+3. EMA stack agrees.
+4. RSI momentum agrees.
+5. ATR/stop geometry is coherent.
+
+Missing evidence is unknown, not a negative market fact: report it as unknown and award no point. The score is not a probability, win rate, backtest or expected return. It does not replace or override any qualification gate or decision state above; a 5/5 score alone does not qualify a setup.
+
 ## Decision states
 Return exactly one primary state:
 - NO TRADE — DATA QUALITY FAIL
@@ -151,7 +161,7 @@ H1 structure, M15 structure, EMA alignment per timeframe, volatility regime and 
 Table of H1/M15 EMA9, EMA21, EMA50, RSI14 and ATR14. State seed, warm-up, calculation source and rounding.
 
 ## Long scenario
-Evidence for/against, qualification gates, trigger, entry reference, invalidation, targets, modelled R:R with cost caveat, cancellation condition and QUALIFIED/WATCH/NOT QUALIFIED status.
+Evidence for/against, five-factor checklist score (each factor met, not met or unknown), qualification gates, trigger, entry reference, invalidation, targets, modelled R:R with cost caveat, cancellation condition and QUALIFIED/WATCH/NOT QUALIFIED status.
 
 ## Short scenario
 Same fields as long.

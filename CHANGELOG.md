@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2.4.0
+- Added the five-factor setup checklist to SKILL.md and the report template (previously only in references/, which is not packaged).
 - Added a default usual-hours session calendar (America/New_York, DST-aware) that excludes bars up to 60 minutes overlapping weekend or daily-break closures, with exclusion counts.
 - 2-hour and 4-hour bars partly overlapping those closures are retained and flagged; bars wholly inside the assumed weekend are excluded and counted separately; excluding partial overlaps needs explicit configuration with a stated provider basis.
 - Added caller-supplied holiday intervals and a "none" opt-out.
